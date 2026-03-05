@@ -1,0 +1,154 @@
+Planteamiento del problema
+Pequeños y medianos productores de huevos suelen llevar sus registros de producción, ventas y alimentación de manera manual o desorganizada, lo cual dificulta el seguimiento detallado del rendimiento de sus gallinas ponedoras, la planificación de nuevas compras o ventas, y el cálculo real de ganancias y gastos. Esta falta de sistematización impide tomar decisiones acertadas a tiempo y puede afectar la sostenibilidad del negocio.
+Justificación
+El desarrollo de una aplicación digital permitirá automatizar y organizar todos los aspectos clave del manejo de gallinas ponedoras: desde el registro de la producción diaria de huevos hasta el control de ventas y gastos. Con esta herramienta, el productor podrá tener una visión clara del estado de su granja en tiempo real, facilitando la toma de decisiones, la planeación de nuevas inversiones y el análisis de la rentabilidad. Al incluir funcionalidades como gráficas, calendario y balance mensual, se mejorará la eficiencia operativa y se reducirá el riesgo de pérdidas por falta de control.
+Objetivos
+Objetivo general
+Desarrollar una aplicación web en React que permita a los productores de gallinas ponedoras llevar un control integral de su producción, ventas, alimentación y finanzas, para mejorar la gestión y rentabilidad de sus granjas.
+Objetivos específicos
+•	Diseñar un módulo para registrar y gestionar lotes de gallinas, incluyendo su estado de producción y ventas.
+•	Implementar un sistema de ingreso diario de la producción de huevos, con opción para registrar huevos dañados o no aptos.
+•	Crear un registro detallado de ventas de panales de huevos, precios por unidad y encargos pendientes.
+•	Desarrollar un módulo para controlar la alimentación diaria y sus costos, incluyendo suplementos.
+•	Incorporar funcionalidades para el cálculo automático de ingresos, gastos y balance mensual.
+•	Generar reportes gráficos de producción y finanzas.
+•	Integrar un calendario para visualizar días con registros de producción y ventas.
+•	Permitir el ingreso de la inversión inicial para calcular retornos y preparar nuevas compras.
+Alcance
+La aplicación cubrirá las siguientes funcionalidades:
+•	Registro de lotes de gallinas y su estado (activas o vendidas).
+•	Producción diaria de huevos, incluyendo registro de huevos picados o consumidos.
+•	Registro de ventas de panales, con precios ajustables y encargos anotados.
+•	Control diario del alimento suministrado y gastos asociados.
+•	Cálculo automático de ingresos, egresos y balance mensual.
+•	Visualización de datos mediante gráficos y calendario interactivo.
+Fuera del alcance
+•	No se incluirá control sanitario ni fichas veterinarias de las gallinas.
+•	No se implementará una plataforma móvil nativa (solo web).
+•	No se contemplan notificaciones automáticas ni alertas.
+•	No habrá integración con plataformas de pago o facturación electrónica.
+Actores principales
+•	Administrador de la granja: controla toda la información, registra lotes, ventas, gastos, alimento, usuarios y genera reportes.
+•	Trabajador: realiza el registro operativo diario (producción de huevos, alimento suministrado y ventas).
+Procesos identificados
+1.	Gestión de lotes de gallinas
+o	Registrar lotes.
+o	Cambiar estado del lote (activo, vendido).
+2.	Producción de huevos
+o	Ingreso de conteo diario (huevos buenos, dañados).
+3.	Gestión de alimentación
+o	Registro de kilos suministrados por lote.
+4.	Gestión de ventas
+o	Registro de ventas de panales de huevos.
+5.	Gestión de gastos
+o	Registro de gastos generales y detalles.
+6.	Reportes y análisis
+o	Balance mensual de ingresos y egresos.
+o	Gráficas de producción y ventas.
+Modelo entidad Relación MER
+ 
+Requerimientos
+Requerimientos Funcionales 
+•	Gestión de acceso y roles
+Numero:	RF01	Nombre:	Autenticación de usuarios 
+Descripción: 	Esto permite que los usuarios puedan ingresar al sistema mediante sus credenciales de inicio (correo/contraseña)
+Entrada: 	correo electrónico, contraseña
+Salida: 	acceso al sistema
+Numero:	RF02	Nombre:	Autorización por rol: Administrador y Trabajador 
+Descripción: 	Una vez validado el usuario el sistema determina qué tipo de usuario es y le otorga permisos y accesos dependiendo de su rol.
+Entrada: 	credenciales de usuario autenticado dependiendo de su rol
+Salida: 	funcionalidades habilitadas según el rol que corresponda 
+
+Lotes de gallinas
+
+Numero:	RF03	Nombre:	Crear/editar/Actualizar lotes de gallinas 
+Descripción: 	Permite que el usuario con permisos  pueda registrar nuevos lotes de gallinas en el sistema, así como editar o eliminar los existentes
+Entrada: 	Nombre o identificador, fecha de inicio, cantidad 
+Salida: 	lote registrado u actualizado en el sistema
+Numero:	RF04	Nombre:	Cambiar estado del lote: activo / vendido
+Descripción: 	El sistema permite debe permitir modificar el estado de un lote de gallinas de activo ha vendido, registrando la fecha exacta de la transacción. Además, genera el comprobante de pago correspondiente para su trazabilidad.
+Entrada: 	datos del lote, pago
+Salida: 	estado actualizado del lote, comprobante de pago
+
+•	Producción
+Numero:	RF05	Nombre:	Registrar producción diaria por lote
+Descripción: 	Permite ingresar la cantidad de huevos buenos, dañados o no aptos de cada lote en una fecha determinada. Puede incluir una nota opcional.
+Entrada: 	Selección de lote, fecha, número de huevos buenos, número de huevos dañados/no aptos
+Salida: 	Registro almacenado en base de datos, confirmación de guardado exitoso.
+Numero:	RF06	Nombre:	Visualizar historial de producción por fecha y por lote
+Descripción: 	Muestra todos los registros de producción de un lote, permitiendo filtrado por fecha y rango de fechas.
+Entrada: 	Selección de lote, rango de fechas
+Salida: 	Listado o tabla con los registros históricos de producción
+Numero:	RF07	Nombre:	Editar/corregir registros de días anteriores con bitácora de cambios.
+Descripción: 	Permite modificar los registros ya creados en caso de errores, dejando trazabilidad de quién, cuándo y qué campos fueron modificados.
+Entrada: 	Selección de lote y fecha, nuevos valores corregidos (huevos buenos, dañados, nota), usuario que realiza el cambio.
+Salida: 	Registro actualizado, entrada en bitácora de cambios (fecha, usuario, campo anterior y nuevo).
+
+•	Alimento
+
+Numero:	RF08	Nombre:	Registrar kilos de alimento y/o suplementos suministrados por lote por día.
+Descripción: 	Permite registrar la cantidad de alimento (en kilogramos) o suplementos entregados a cada lote en una fecha específica.
+Entrada: 	Selección de lote, fecha, tipo de alimento o suplemento, cantidad (kg)
+Salida: 	Registro almacenado en la base de datos, confirmación de guardado exitoso
+Numero:	RF09	Nombre:	Registrar costo del alimento/suplementos por movimiento.
+Descripción: 	Asocia un valor económico al alimento o suplemento suministrado en una fecha determinada
+Entrada: 	Selección de lote, fecha, tipo de alimento o suplemento, costo por movimiento
+Salida: 	Registro de costo guardado, comprobante de registro en base de datos.
+Numero:	RF10	Nombre:	Reporte de consumo por lote y periodo
+Descripción: 	Genera un informe detallado del consumo total de alimento y suplementos por lote dentro de un rango de fechas
+Entrada: 	Selección de lote, rango de fechas.
+Salida: 	Reporte con totales y promedios diarios de consumo, costo total por periodo, exportable en PDF o CSV.
+
+
+•	Ventas
+Numero:	RF11	Nombre:	Registrar ventas de panales
+Descripción: 	Permite registrar la venta de panales de huevos indicando la cantidad, precio por unidad o por panal, comprador y observaciones.
+Entrada: 	Fecha, cantidad de panales vendidos, precio por panal, usuario responsable
+Salida: 	Registro de venta almacenado en la base de datos, confirmación de guardado exitoso.
+
+Numero:	RF12	Nombre:	Listar ventas por rango de fechas y por lote
+Descripción: 	Muestra un listado de las ventas realizadas dentro de un rango de fechas y/o filtradas por lote, con totales y detalles.
+Entrada: 	Selección de rango de fechas y/o lote.
+Salida: 	Tabla con registros de ventas, totales por periodo o lote, posibilidad de exportar o imprimir reporte.
+•	Gastos
+Numero:	RF13	Nombre:	Registrar gastos
+Descripción: 	Permite registrar los gastos realizados indicando el valor, la categoría (alimentación, mantenimiento, insumos, etc.), la fecha y observaciones.
+Entrada: 	Fecha del gasto, categoría, valor, descripción/observación, usuario responsable.
+Salida: 	Registro de gasto guardado en la base de datos, confirmación de registro exitoso.
+Numero:	RF14	Nombre:	Listar y filtrar gastos por periodo y categoría.
+Descripción: 	Muestra los gastos registrados permitiendo filtrar por rango de fechas y categoría.
+Entrada: 	Selección de rango de fechas y/o categoría.
+Salida: 	Tabla con registros de gastos filtrados, totales por periodo y categoría, opción de exportar o imprimir.
+
+•	Reportes
+Numero:	RF15	Nombre:	Generar reportes mensuales 
+Descripción: 	Permite generar reportes consolidados con la información de producción, ventas, gastos y balance general del mes.
+Entrada: 	Selección de mes o rango de fechas.
+Salida: 	Reporte mensual con totales de ingresos, egresos y utilidades; visualización gráfica; opción de exportar en PDF
+Numero:	RF16	Nombre:	Reporte de inversión inicial y cálculo de retorno
+Descripción: 	Muestra el monto de inversión inicial y calcula el retorno sobre la inversión en función de las ganancias acumuladas.
+Entrada: 	Valor de inversión inicial, rango de fechas.
+Salida: 	Reporte financiero con rentabilidad, porcentaje de retorno y periodo estimado de recuperación de inversión.
+
+
+REQUERIMIENTOS NO FUNCIONALES 
+Numero:	RNF01	Nombre:	Usabilidad
+Descripción: 	Interfaz web clara y responsiva, navegación por módulos, formularios con validación y mensajes de error amigables.
+
+
+Numero:	RNF02	Nombre:	Usabilidad
+Descripción: 	Registrar/consultar operaciones típicas 
+
+Numero:	RNF03	Nombre:	Seguridad
+Descripción: 	Almacenamiento de contraseñas con hash; control de acceso por rol; 
+Casos de uso 
+ 
+
+
+
+Casos de extendidos
+Caso principal	Extiende / Incluye	Descripción
+Registrar producción diaria	Incluye: Validar lote activo	Antes de registrar producción, debe verificarse que el lote esté activo.
+Registrar alimento suministrado	Extiende: Calcular gasto total del día	El sistema calcula automáticamente el gasto de alimentación.
+Registrar venta de panales	Incluye: Calcular total venta	Se multiplica cantidad × precio unitario.
+

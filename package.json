@@ -1,0 +1,48 @@
+{
+  "name": "gallinas-frontend",
+  "version": "5.0.0",
+  "private": true,
+  "homepage": ".",
+  "dependencies": {
+    "@aws-amplify/ui-react": "^6.0.0",
+    "@coreui/chartjs": "^4.0.0",
+    "@coreui/coreui": "^5.0.0",
+    "@coreui/icons": "^3.0.1",
+    "@coreui/icons-react": "^2.2.1",
+    "@coreui/react": "^5.0.0",
+    "@coreui/react-chartjs": "^3.0.0",
+    "@coreui/utils": "^2.0.2",
+    "@reduxjs/toolkit": "^1.9.5",
+    "aws-amplify": "^6.0.0",
+    "chart.js": "^4.4.0",
+    "classnames": "^2.3.2",
+    "core-js": "^3.31.0",
+    "prop-types": "^15.8.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-redux": "^8.1.1",
+    "react-router-dom": "^6.14.1",
+    "redux": "^4.2.1",
+    "simplebar-react": "^3.2.4"
+  },
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite",
+    "lint": "eslint \"src/**/*.js\"",
+    "preview": "vite preview",
+    "start": "vite"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.0.1",
+    "autoprefixer": "^10.4.14",
+    "eslint": "^8.44.0",
+    "eslint-config-prettier": "^8.8.0",
+    "eslint-plugin-prettier": "^5.0.0",
+    "eslint-plugin-react": "^7.32.2",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "postcss": "^8.4.24",
+    "prettier": "^3.0.0",
+    "sass": "^1.63.6",
+    "vite": "^4.4.4"
+  }
+}

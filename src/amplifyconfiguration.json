@@ -1,0 +1,8 @@
+{
+  "Auth": {
+    "Cognito": {
+      "userPoolId": "us-east-1_9ZBCVmCDL",
+      "userPoolClientId": "uq9p8gkq5lcjsq9ur4n9g6oef"
+    }
+  }
+}
